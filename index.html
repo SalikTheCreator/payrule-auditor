@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WFM Pay-Rule &amp; Timecard Anomaly Auditor</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div>
+        <span class="eyebrow">Portfolio Demo &middot; 100% Synthetic Data (Midwest Harbor Logistics)</span>
+        <h1>WFM Pay-Rule &amp; Timecard Anomaly Auditor</h1>
+        <p class="subtitle">
+          Interactive pre-payroll timecard audit engine modeling enterprise Workforce Management (WFM) punch rounding,
+          auto-meal deducts, non-pyramiding daily/weekly overtime, Sunday differentials, and exception detection.
+        </p>
+      </div>
+      <div class="header-actions">
+        <label class="btn btn-secondary" for="csvUploadInput">Upload CSV</label>
+        <input type="file" id="csvUploadInput" accept=".csv,text/csv" hidden />
+        <button id="downloadSampleBtn" class="btn btn-secondary" type="button">Download Sample CSV</button>
+        <button id="resetSampleBtn" class="btn btn-secondary" type="button">Reset to Demo Data</button>
+        <button id="exportCsvBtn" class="btn btn-primary" type="button">Export Payroll Audit CSV</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Built-in quick-start guide for non-technical WFM / Payroll users -->
+    <details class="panel guide-panel" id="quickStartPanel" open>
+      <summary class="guide-summary">
+        <span class="guide-title">How to Import &amp; Use This App</span>
+        <span class="hint">4 quick steps &middot; click to show / hide</span>
+      </summary>
+      <ol class="guide-steps">
+        <li>
+          <strong>Get a timecard CSV.</strong> Export a timecard / punch CSV from your WFM system
+          (one row per shift works best), or click <strong>Download Sample CSV</strong> to try a practice file.
+        </li>
+        <li>
+          <strong>Click Upload CSV and confirm the columns.</strong> The app auto-detects common column names
+          (such as <em>Person Number</em>, <em>Work Date</em>, <em>In Punch</em>, <em>Out Punch</em>). Check the
+          Column Mapper and the 3-row preview, fix any dropdown if needed, then click <strong>Import &amp; Audit Timecards</strong>.
+          All processing happens <strong>100% locally in your browser</strong> &mdash; zero data leaves your computer.
+        </li>
+        <li>
+          <strong>Set your Pay Rules.</strong> Toggle Punch Rounding, Auto-Meal Deduct, Daily/Weekly Overtime, and the
+          Sunday Differential to preview totals in real time.
+        </li>
+        <li>
+          <strong>Review and export.</strong> Filter by <strong>Has Anomalies</strong>, click any associate row to
+          compare raw vs. rounded punches, then click <strong>Export Payroll Audit CSV</strong>.
+        </li>
+      </ol>
+      <p class="guide-tip">
+        <strong>Good to know:</strong> Times can be 24-hour (<code>08:06</code>) or AM/PM (<code>8:06 AM</code>);
+        dates can be <code>2026-12-14</code> or <code>12/14/2026</code>. If your file has no Hourly Rate column,
+        hours are still correct but Estimated Gross shows $0.00.
+      </p>
+    </details>
+
+    <!-- Column Mapper: shown after a CSV is chosen -->
+    <section class="panel mapper-panel" id="mapperPanel" aria-label="Column Mapper" hidden>
+      <div class="panel-header">
+        <div>
+          <h2>Column Mapper</h2>
+          <span class="hint" id="mapperFileInfo"></span>
+        </div>
+        <span class="badge badge-clean" id="mapperDetectBadge"></span>
+      </div>
+      <p class="mapper-privacy">Processed only in your browser &mdash; this file is never uploaded to any server.</p>
+      <div class="mapper-grid" id="mapperGrid"></div>
+      <div class="mapper-message" id="mapperMessage" role="status"></div>
+      <h3 class="preview-title">Preview (first 3 rows, as they will be imported)</h3>
+      <div class="table-wrap">
+        <table class="shift-table" id="mapperPreview"></table>
+      </div>
+      <div class="mapper-actions">
+        <button id="importConfirmBtn" class="btn btn-primary" type="button">Import &amp; Audit Timecards</button>
+        <button id="mapperCancelBtn" class="btn btn-secondary" type="button">Cancel</button>
+        <button id="mapperResetBtn" class="btn btn-secondary" type="button">Reset to Demo Data</button>
+      </div>
+    </section>
+
+    <div class="data-source" id="dataSourceLabel" role="status">Showing demo data: 11 synthetic associates (Midwest Harbor Logistics).</div>
+    <!-- Configurable Pay-Rule Controls -->
+    <section class="panel controls-panel" aria-label="Pay-Rule Configuration">
+      <div class="panel-header">
+        <h2>Pay-Rule Configuration</h2>
+        <span class="hint">Toggle any rule to recalculate all 11 synthetic timecards in real time</span>
+      </div>
+      <div class="controls-grid">
+        <div class="control-group">
+          <label for="roundingSelect">Punch Rounding</label>
+          <select id="roundingSelect">
+            <option value="off">Off (Exact Minute)</option>
+            <option value="7min" selected>7-Minute Rule (15-Min Grid)</option>
+            <option value="15min">15-Minute Rule (30-Min Grid)</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="overtimeSelect">Overtime Rule</label>
+          <select id="overtimeSelect">
+            <option value="weekly_only">Weekly &gt;40h Only</option>
+            <option value="daily_and_weekly" selected>Daily &gt;8h &amp; Weekly &gt;40h (No Double-Count)</option>
+          </select>
+        </div>
+
+        <div class="control-group toggle-group">
+          <label class="toggle-label">
+            <input type="checkbox" id="autoMealToggle" checked />
+            <span>Auto-Meal Deduct (30m after 6.0h, cancelled by meal punch)</span>
+          </label>
+        </div>
+
+        <div class="control-group toggle-group">
+          <label class="toggle-label">
+            <input type="checkbox" id="sundayDiffToggle" checked />
+            <span>Sunday Shift Differential (+$2.00/hr)</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Pay-Period Summary KPIs -->
+    <section class="kpi-grid" aria-label="Pay-Period Summary">
+      <div class="kpi-card">
+        <span class="kpi-label">Total Associates</span>
+        <strong class="kpi-value" id="kpiAssociates">0</strong>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Total Regular Hrs</span>
+        <strong class="kpi-value" id="kpiRegular">0.00</strong>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Total Overtime Hrs</span>
+        <strong class="kpi-value" id="kpiOt">0.00</strong>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Auto-Meal Deducts</span>
+        <strong class="kpi-value" id="kpiAutoMeal">0</strong>
+      </div>
+      <div class="kpi-card kpi-alert">
+        <span class="kpi-label">Open Anomalies</span>
+        <strong class="kpi-value" id="kpiAnomalies">0</strong>
+      </div>
+    </section>
+
+    <!-- Associate Timecard Audit Table -->
+    <section class="panel" aria-label="Associate Timecards">
+      <div class="panel-header table-toolbar">
+        <div>
+          <h2 id="timecardHeading">Associate Timecards (Pay Week: Dec 14 – Dec 20, 2026)</h2>
+          <span class="hint">Click any associate row to inspect raw vs. rounded punches and shift-level math</span>
+        </div>
+        <div class="filter-pills" role="group" aria-label="Filter by anomaly status">
+          <button type="button" class="pill active" data-filter="all">All</button>
+          <button type="button" class="pill" data-filter="anomalies">Has Anomalies</button>
+          <button type="button" class="pill" data-filter="clean">Clean</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="audit-table">
+          <thead>
+            <tr>
+              <th>Associate</th>
+              <th>Department</th>
+              <th class="num">Regular</th>
+              <th class="num">Daily OT</th>
+              <th class="num">Weekly OT</th>
+              <th class="num">Sun Diff</th>
+              <th class="num">Auto-Meal</th>
+              <th class="num">Est. Gross</th>
+              <th>Status / Anomalies</th>
+            </tr>
+          </thead>
+          <tbody id="timecardTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>
+      Built by Salik Ali as an open-source portfolio project modeling enterprise WFM Pay Rule logic.
+      All employee names, rates, and punches are 100% synthetic.
+    </p>
+  </footer>
+
+  <script src="payrule-engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
