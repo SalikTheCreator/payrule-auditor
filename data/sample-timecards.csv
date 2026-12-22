@@ -1,0 +1,54 @@
+employee_id,employee_name,department,hourly_rate,ot_approved,shift_date,day_of_week,scheduled_hours,in_time,out_time,meal_out,meal_in,notes
+EMP-1001,Maya Patel,Order Fulfillment,22.00,false,2026-12-14,Mon,8.0,08:00,16:30,12:00,12:30,Standard shift
+EMP-1001,Maya Patel,Order Fulfillment,22.00,false,2026-12-15,Tue,8.0,08:00,16:30,12:00,12:30,Standard shift
+EMP-1001,Maya Patel,Order Fulfillment,22.00,false,2026-12-16,Wed,8.0,08:00,16:30,12:00,12:30,Standard shift
+EMP-1001,Maya Patel,Order Fulfillment,22.00,false,2026-12-17,Thu,8.0,08:00,16:30,12:00,12:30,Standard shift
+EMP-1001,Maya Patel,Order Fulfillment,22.00,false,2026-12-18,Fri,8.0,08:00,16:30,12:00,12:30,Standard shift
+EMP-1002,Devon Brooks,Receiving,21.50,false,2026-12-14,Mon,8.0,08:06,16:34,12:00,12:30,08:06 rounds down to 08:00 under 7-min rule
+EMP-1002,Devon Brooks,Receiving,21.50,false,2026-12-15,Tue,8.0,08:07,16:37,12:00,12:30,08:07 boundary rounds down to 08:00 under 7-min rule
+EMP-1002,Devon Brooks,Receiving,21.50,false,2026-12-16,Wed,8.0,08:08,16:38,12:00,12:30,08:08 boundary rounds up to 08:15 under 7-min rule
+EMP-1002,Devon Brooks,Receiving,21.50,false,2026-12-17,Thu,8.0,07:53,16:22,12:00,12:30,07:53 rounds up to 08:00; 16:22 rounds down to 16:15
+EMP-1002,Devon Brooks,Receiving,21.50,false,2026-12-18,Fri,8.0,08:14,16:44,12:00,12:30,08:14 rounds up to 08:15 under 7-min and down to 08:00 under 15-min
+EMP-1003,Elena Vasquez,Inventory Control,23.00,false,2026-12-14,Mon,7.0,08:00,15:00,,,7h shift with NO meal punch — triggers 30m auto-meal deduct
+EMP-1003,Elena Vasquez,Inventory Control,23.00,false,2026-12-15,Tue,8.0,08:00,16:30,12:00,12:30,Standard shift with meal punch
+EMP-1003,Elena Vasquez,Inventory Control,23.00,false,2026-12-16,Wed,8.0,08:00,16:30,12:00,12:30,Standard shift with meal punch
+EMP-1003,Elena Vasquez,Inventory Control,23.00,false,2026-12-17,Thu,5.5,08:00,13:30,,,5.5h shift under 6h threshold — no auto-meal deduct
+EMP-1004,Marcus Jenkins,Order Fulfillment,21.00,false,2026-12-14,Mon,7.0,08:00,15:30,11:30,12:00,7h worked WITH meal punch — cancels auto-meal deduct
+EMP-1004,Marcus Jenkins,Order Fulfillment,21.00,false,2026-12-15,Tue,8.0,08:00,16:30,12:00,12:30,Standard shift
+EMP-1004,Marcus Jenkins,Order Fulfillment,21.00,false,2026-12-16,Wed,8.0,08:00,16:30,12:00,12:30,Standard shift
+EMP-1004,Marcus Jenkins,Order Fulfillment,21.00,false,2026-12-17,Thu,8.0,08:00,16:30,12:00,12:30,Standard shift
+EMP-1005,Priya Nair,Cold Storage,24.50,true,2026-12-14,Mon,9.5,07:00,17:00,11:30,12:00,9.5h shift — 1.5h Daily OT under Daily+Weekly rule
+EMP-1005,Priya Nair,Cold Storage,24.50,true,2026-12-15,Tue,9.5,07:00,17:00,11:30,12:00,9.5h shift — 1.5h Daily OT under Daily+Weekly rule
+EMP-1005,Priya Nair,Cold Storage,24.50,true,2026-12-16,Wed,9.5,07:00,17:00,11:30,12:00,9.5h shift — 1.5h Daily OT under Daily+Weekly rule
+EMP-1005,Priya Nair,Cold Storage,24.50,true,2026-12-17,Thu,9.5,07:00,17:00,11:30,12:00,9.5h shift — 1.5h Daily OT under Daily+Weekly rule
+EMP-1006,Jordan Reyes,Outbound Dock,22.50,true,2026-12-14,Mon,9.0,08:00,17:30,12:00,12:30,9h shift (1h Daily OT)
+EMP-1006,Jordan Reyes,Outbound Dock,22.50,true,2026-12-15,Tue,9.0,08:00,17:30,12:00,12:30,9h shift (1h Daily OT)
+EMP-1006,Jordan Reyes,Outbound Dock,22.50,true,2026-12-16,Wed,9.0,08:00,17:30,12:00,12:30,9h shift (1h Daily OT)
+EMP-1006,Jordan Reyes,Outbound Dock,22.50,true,2026-12-17,Thu,9.0,08:00,17:30,12:00,12:30,9h shift (1h Daily OT)
+EMP-1006,Jordan Reyes,Outbound Dock,22.50,true,2026-12-18,Fri,9.0,08:00,17:30,12:00,12:30,9h shift (1h Daily OT; regular hours hit 40h)
+EMP-1006,Jordan Reyes,Outbound Dock,22.50,true,2026-12-19,Sat,4.0,08:00,12:00,,,4h Sat shift — all 4h Weekly OT (no double-counting)
+EMP-1007,Tessa Lindqvist,Receiving,23.50,false,2026-12-16,Wed,8.0,08:00,16:30,12:00,12:30,Standard shift
+EMP-1007,Tessa Lindqvist,Receiving,23.50,false,2026-12-17,Thu,8.0,08:00,16:30,12:00,12:30,Standard shift
+EMP-1007,Tessa Lindqvist,Receiving,23.50,false,2026-12-18,Fri,8.0,08:00,16:30,12:00,12:30,Standard shift
+EMP-1007,Tessa Lindqvist,Receiving,23.50,false,2026-12-19,Sat,8.0,08:00,16:30,12:00,12:30,Saturday shift
+EMP-1007,Tessa Lindqvist,Receiving,23.50,false,2026-12-20,Sun,8.0,08:00,16:30,12:00,12:30,Sunday shift — earns Sunday differential
+EMP-1008,Carlos Mendez,Outbound Dock,21.50,false,2026-12-14,Mon,8.0,08:00,16:30,12:00,12:30,Standard shift
+EMP-1008,Carlos Mendez,Outbound Dock,21.50,false,2026-12-15,Tue,8.0,08:00,16:30,12:00,12:30,Standard shift
+EMP-1008,Carlos Mendez,Outbound Dock,21.50,false,2026-12-16,Wed,8.0,08:00,16:30,12:00,12:30,Standard shift
+EMP-1008,Carlos Mendez,Outbound Dock,21.50,false,2026-12-17,Thu,8.0,08:00,16:30,12:00,12:30,Standard shift
+EMP-1008,Carlos Mendez,Outbound Dock,21.50,false,2026-12-18,Fri,8.0,08:02,,,,Missed OUT punch — requires supervisor edit before payroll
+EMP-1009,Hannah Kim,Inventory Control,22.00,false,2026-12-14,Mon,8.0,08:00,16:30,12:00,12:30,Standard shift
+EMP-1009,Hannah Kim,Inventory Control,22.00,false,2026-12-15,Tue,8.0,08:00,16:30,12:00,12:30,Standard shift
+EMP-1009,Hannah Kim,Inventory Control,22.00,false,2026-12-16,Wed,8.0,08:00,16:30,12:00,12:30,Standard shift
+EMP-1009,Hannah Kim,Inventory Control,22.00,false,2026-12-17,Thu,8.0,08:00,16:30,12:00,12:30,Standard shift
+EMP-1009,Hannah Kim,Inventory Control,22.00,false,2026-12-19,Sat,0.0,10:00,10:22,,,Unscheduled 22-min punch — possible accidental clock-in
+EMP-1010,Darius Washington,Cold Storage,25.00,false,2026-12-14,Mon,8.0,07:00,15:30,11:00,11:30,Standard shift
+EMP-1010,Darius Washington,Cold Storage,25.00,false,2026-12-15,Tue,8.0,07:00,15:30,11:00,11:30,Standard shift
+EMP-1010,Darius Washington,Cold Storage,25.00,false,2026-12-16,Wed,8.0,07:00,15:30,11:00,11:30,Standard shift
+EMP-1010,Darius Washington,Cold Storage,25.00,false,2026-12-17,Thu,8.0,07:00,15:30,11:00,11:30,Standard shift
+EMP-1010,Darius Washington,Cold Storage,25.00,false,2026-12-20,Sun,8.0,06:00,19:30,12:00,12:30,13.0h Sunday emergency shift — Long Shift + Unapproved OT + Sun Diff
+EMP-1011,Chloe O'Connor,Order Fulfillment,20.50,false,2026-12-14,Mon,8.0,08:00,17:00,12:00,12:30,8.5h shift
+EMP-1011,Chloe O'Connor,Order Fulfillment,20.50,false,2026-12-15,Tue,8.0,08:00,17:00,12:00,12:30,8.5h shift
+EMP-1011,Chloe O'Connor,Order Fulfillment,20.50,false,2026-12-16,Wed,8.0,08:00,17:00,12:00,12:30,8.5h shift
+EMP-1011,Chloe O'Connor,Order Fulfillment,20.50,false,2026-12-17,Thu,8.0,08:00,17:00,12:00,12:30,8.5h shift
+EMP-1011,Chloe O'Connor,Order Fulfillment,20.50,false,2026-12-18,Fri,8.0,08:00,17:00,,,9h shift with NO meal punch — triggers auto-meal deduct (8.5h paid)
