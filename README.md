@@ -1,12 +1,12 @@
 # WFM Pay-Rule & Timecard Auditor
 
-A browser-local Workforce Management (WFM) timecard and pay-rule auditor. Load synthetic demo punches or import a UKG Dataview-style CSV, then evaluate 7-minute and 15-minute punch rounding, auto-meal deductions, anti-pyramiding daily and weekly overtime, Sunday differential, and pre-payroll anomaly flags. All calculation stays in the browser. A 25-test Node.js suite covers the pay-rule engine.
+A browser-local Workforce Management (WFM) timecard and pay-rule auditor. Load synthetic demo punches or import a WFM Dataview-style CSV, then evaluate 7-minute and 15-minute punch rounding, auto-meal deductions, anti-pyramiding daily and weekly overtime, Sunday differential, and pre-payroll anomaly flags. All calculation stays in the browser. A 25-test Node.js suite covers the pay-rule engine.
 
 **Live demo:** [https://salikthecreator.github.io/payrule-auditor/](https://salikthecreator.github.io/payrule-auditor/)
 
 **Repository:** [https://github.com/SalikTheCreator/payrule-auditor](https://github.com/SalikTheCreator/payrule-auditor)
 
-> **Portfolio Context & Data Notice:** Built by Salik Ali as a self-directed portfolio project inspired by nearly 5 years of enterprise UKG Pro WFM product support and timecard troubleshooting experience (not proprietary employer configuration or payroll ownership). All company names (*Midwest Harbor Logistics*), associates, pay rates, and punches are **100% synthetic**.
+> **Portfolio Context & Data Notice:** Built by Salik Ali as a self-directed portfolio project inspired by nearly 5 years of enterprise WFM product support and timecard troubleshooting experience (not proprietary employer configuration or payroll ownership). All company names (*Midwest Harbor Logistics*), associates, pay rates, and punches are **100% synthetic**.
 
 ## What It Models
 
@@ -15,7 +15,7 @@ A browser-local Workforce Management (WFM) timecard and pay-rule auditor. Load s
 - **Anti-Pyramiding Overtime Buckets:** Switch between **Weekly >40h Only** and **Daily >8h & Weekly >40h**. Daily OT hours are excluded from the weekly regular accumulator so hours already paid at 1.5x stay out of the 40-hour weekly threshold.
 - **Sunday Shift Differential:** Optional `+$2.00/hr` Sunday premium tracked in its own hours and pay bucket.
 - **Pre-Payroll Anomaly Detection:** Flags **Missed IN/OUT Punches** (excluded from paid hours until corrected), **Long Shifts (>12h)**, **Unscheduled Short Punches (<1h)**, and **Unapproved Overtime**.
-- **Smart CSV Importer:** Upload a UKG Dataview-style timecard export. The Column Mapper auto-detects common headers, shows a 3-row preview, and keeps the file in the browser.
+- **Smart CSV Importer:** Upload a WFM Dataview-style timecard export. The Column Mapper auto-detects common headers, shows a 3-row preview, and keeps the file in the browser.
 - **CSV Upload & Payroll Audit Export:** Upload your own synthetic timecard CSV or export the evaluated associate audit summary to CSV.
 - **25 Unit Tests:** Rounding boundaries, meal rules, overtime anti-pyramiding, Sunday differential, anomaly flags, and the CSV importer.
 

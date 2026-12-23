@@ -183,7 +183,7 @@ test("normalizeHeader ignores case, spaces, underscores and punctuation", () => 
   assert.strictEqual(engine.normalizeHeader("\uFEFFIn-Punch"), "inpunch");
 });
 
-test("Auto-detects UKG Dataview-style header aliases (case-insensitive)", () => {
+test("Auto-detects WFM Dataview-style header aliases (case-insensitive)", () => {
   const headers = ["Person Number", "Full Name", "Home Department", "Apply Date", "Punch In", "Punch Out", "Lunch Out", "Lunch In"];
   const d = engine.detectColumnMapping(headers);
   assert.strictEqual(d.mapping.employee_id, 0);

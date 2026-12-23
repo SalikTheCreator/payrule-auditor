@@ -503,7 +503,7 @@
 
   /**
    * Every field the auditor understands, with the common header names
-   * (aliases) WFM / Dataview exports use. Matching ignores case, spaces,
+   * (aliases) WFM Dataview exports use. Matching ignores case, spaces,
    * underscores, dashes and punctuation ("Person Number" == "person_number").
    */
   const IMPORT_FIELDS = [

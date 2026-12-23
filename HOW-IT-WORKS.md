@@ -1,6 +1,6 @@
 # How It Works — Learn WFM Pay Rules by Coding Them
 
-This walkthrough explains every piece of [`SalikTheCreator/payrule-auditor`](https://github.com/SalikTheCreator/payrule-auditor) in plain English so you can explain it confidently in a UKG, HRIS, Payroll Systems, or IT Support interview.
+This walkthrough explains every piece of [`SalikTheCreator/payrule-auditor`](https://github.com/SalikTheCreator/payrule-auditor) in plain English so you can explain it confidently in a WFM, HRIS, Payroll Systems, or IT Support interview.
 
 Live demo: [https://salikthecreator.github.io/payrule-auditor/](https://salikthecreator.github.io/payrule-auditor/)
 
@@ -38,7 +38,7 @@ return rem <= 14 ? minutes - rem : minutes + (30 - rem);
 
 ## 3. Auto-Meal Deduct (and Why Meal Punches Cancel It)
 
-In enterprise WFM systems like UKG Pro WFM, a shift rule can automatically deduct 30 minutes when an hourly associate works 6.0+ hours without clocking out for lunch:
+In enterprise WFM systems, a shift rule can automatically deduct 30 minutes when an hourly associate works 6.0+ hours without clocking out for lunch:
 1. First we calculate `preDeductMinutes = roundedSpan - mealPunchMinutes`.
 2. If `autoMealDeduct` is ON and `preDeductMinutes >= 360` (6.0 hours):
    - If the associate **has** a `meal_out` + `meal_in` punch, the auto-deduct is **cancelled** (you never deduct lunch twice!).
@@ -62,7 +62,7 @@ The right answer is **5.0 OT hours, NOT 10.0**. Here is how `evaluatePayPeriod` 
 
 ## 5. Pre-Payroll Anomaly Detection
 
-Before payroll signs off timecards, WFM analysts run a Hyperfind/Dataview audit for four classic exceptions:
+Before payroll signs off timecards, WFM analysts run a saved-query / WFM Dataview audit for four classic exceptions:
 - **Missed Punch (`MISSED_PUNCH`):** Missing IN or OUT punch. Paid hours stay `0.00` until a supervisor edits the timecard.
 - **Long Shift (`LONG_SHIFT`):** Paid hours > 12.0 in a single shift (often a forgotten clock-out or fatigue/compliance alert).
 - **Unscheduled Short Punch (`UNSCHEDULED_SHORT_PUNCH`):** Under 1.0 hour worked when `scheduled_hours === 0` (common accidental clock-in).
